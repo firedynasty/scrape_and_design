@@ -1,0 +1,12 @@
+# Large mirror archives - track separately
+*.zip
+*.tar.xz
+*.tar.zst
+*.warc.gz
+
+# Common junk
+.DS_Store
+node_modules/
+.env
+dist/
+build/

@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ed Arroyo Auto Body — Collision Repair & Body Work.</title>
+  <meta name="description" content="Ed Arroyo Auto Body — collision repair, body & paint, fleet, government, and utility vehicle service. We work with all major insurance carriers." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ---------- TOKENS ---------- */
+    :root {
+      --bg:        #ffffff;
+      --bg-2:      #f5f5f5;
+      --card:      #ffffff;
+      --line:      #e0e0e0;
+      --ink:       #2d2d2d;
+      --ink-soft:  #666666;
+      --muted:     #999999;
+      --accent:    #50d2c2;
+      --accent-2:  #3dbdad;
+      --accent-dark: #2ea89a;
+      --signal:    #50d2c2;
+      --dark:      #1a1a1a;
+
+      --display: 'Bebas Neue', 'Impact', sans-serif;
+      --body:    'Manrope', system-ui, sans-serif;
+      --mono:    'JetBrains Mono', ui-monospace, monospace;
+
+      --maxw:    1280px;
+      --gutter:  clamp(20px, 4vw, 56px);
+    }
+
+    /* ---------- RESET ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* ---------- LAYOUT ---------- */
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); position: relative; z-index: 1; }
+    section { position: relative; z-index: 1; }
+
+    /* ---------- HEAVY RULE ---------- */
+    .rule { height: 1px; background: var(--line); width: 100%; }
+
+    /* Accent stripe motif */
+    .stripe {
+      height: 6px;
+      background: var(--accent);
+    }
+
+    /* ---------- NAVBAR ---------- */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--display);
+      letter-spacing: 0.04em;
+    }
+    .brand-mono {
+      width: 38px; height: 38px;
+      display: grid; place-items: center;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: var(--display);
+      font-size: 22px;
+      letter-spacing: 0.04em;
+      border-radius: 6px;
+    }
+    .brand-text { font-size: 22px; line-height: 1; letter-spacing: 0.06em; color: var(--ink); }
+    .brand-text small {
+      display: block;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 0.3em;
+      margin-top: 4px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--ink);
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent-2); }
+    .nav-cta span { display: inline-block; }
+    .nav-ghost {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+      padding: 12px 18px;
+      border-radius: 6px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .nav-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-toggle { display: none; font-size: 24px; }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.open {
+        display: flex;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        background: var(--bg);
+        padding: 24px var(--gutter);
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      }
+    }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      padding: clamp(60px, 10vw, 120px) 0 clamp(60px, 8vw, 100px);
+      position: relative;
+      background: linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 60px;
+      align-items: end;
+    }
+    @media (min-width: 1000px) {
+      .hero-grid { grid-template-columns: 1.2fr 0.8fr; gap: 80px; }
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      font-weight: 600;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 32px; height: 2px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(60px, 13vw, 160px);
+      line-height: 0.88;
+      letter-spacing: 0.005em;
+      margin-bottom: 32px;
+      color: var(--ink);
+    }
+    .hero h1 .accent { color: var(--accent); }
+    .hero h1 .outline {
+      -webkit-text-stroke: 2px var(--ink);
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 1.4vw, 19px);
+      color: var(--ink-soft);
+      max-width: 52ch;
+      margin-bottom: 40px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 18px 28px;
+      border-radius: 6px;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+      display: inline-block;
+    }
+    .btn span { display: inline-block; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-2); transform: translateY(-2px); }
+    .btn-ghost {
+      border: 2px solid var(--ink);
+      color: var(--ink);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero side card */
+    .hero-card {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      padding: 32px;
+      position: relative;
+      border-radius: 8px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 8px 8px 0 0;
+    }
+    .hero-card-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .hero-card h3 {
+      font-family: var(--display);
+      font-size: 32px;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+    .hero-card p {
+      color: var(--ink-soft);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .hero-card ul {
+      list-style: none;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+    }
+    .hero-card li {
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+    }
+    .hero-card li:last-child { border-bottom: 1px solid var(--line); }
+    .hero-card li::before {
+      content: '✓';
+      color: var(--accent);
+      margin-right: 12px;
+      font-weight: bold;
+    }
+
+    /* ---------- TRUST STRIP ---------- */
+    .trust {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 28px 0;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    .trust-track {
+      display: flex;
+      gap: 80px;
+      align-items: center;
+      animation: marquee 40s linear infinite;
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      width: max-content;
+    }
+    .trust-track span { display: inline-flex; align-items: center; gap: 80px; }
+    .trust-track .dot { color: var(--accent); }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ---------- SECTION HEADERS ---------- */
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+    @media (min-width: 900px) {
+      .section-head { grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: end; }
+    }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .section-num::before {
+      content: '';
+      display: inline-block;
+      width: 24px; height: 2px;
+      background: var(--accent);
+      vertical-align: middle;
+      margin-right: 12px;
+      transform: translateY(-2px);
+    }
+    .section-title {
+      font-family: var(--display);
+      font-size: clamp(40px, 6vw, 80px);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+      margin-top: 14px;
+      color: var(--ink);
+    }
+    .section-title .accent { color: var(--accent); }
+    .section-title .outline { -webkit-text-stroke: 1.5px var(--ink); color: transparent; }
+    .section-lede {
+      color: var(--ink-soft);
+      font-size: clamp(15px, 1.3vw, 17px);
+      max-width: 52ch;
+    }
+
+    /* ---------- WHY (3 columns) ---------- */
+    .why { padding: clamp(80px, 10vw, 140px) 0; background: var(--bg); }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 800px) {
+      .why-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .why-card {
+      padding: 40px 32px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      position: relative;
+      transition: box-shadow 0.3s, transform 0.3s;
+      background: var(--bg);
+    }
+    .why-card:hover {
+      box-shadow: 0 8px 32px rgba(80, 210, 194, 0.12);
+      transform: translateY(-4px);
+    }
+    .why-card .num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .why-card h3 {
+      font-family: var(--display);
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+    .why-card p {
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+    .why-card .icon {
+      width: 56px; height: 56px;
+      display: grid; place-items: center;
+      background: rgba(80, 210, 194, 0.1);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      margin-bottom: 28px;
+      border-radius: 10px;
+    }
+    .why-card .icon svg { width: 24px; height: 24px; }
+
+    /* ---------- STATS ---------- */
+    .stats {
+      background: var(--dark);
+      padding: clamp(60px, 8vw, 100px) 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .stats::before {
+      content: 'EAA · EAA · EAA · EAA · EAA · EAA · EAA · EAA';
+      position: absolute;
+      bottom: -30px;
+      left: -20px;
+      font-family: var(--display);
+      font-size: 200px;
+      line-height: 1;
+      color: #ffffff;
+      opacity: 0.03;
+      white-space: nowrap;
+      letter-spacing: 0.08em;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px 24px;
+      position: relative;
+    }
+    @media (min-width: 900px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+    .stat {
+      border-left: 3px solid var(--accent);
+      padding-left: 18px;
+    }
+    .stat-num {
+      font-family: var(--display);
+      font-size: clamp(48px, 6vw, 72px);
+      line-height: 1;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+    }
+    .stat-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-top: 12px;
+    }
+
+    /* ---------- SERVICES ---------- */
+    .services { padding: clamp(80px, 10vw, 140px) 0; background: var(--bg-2); }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    @media (min-width: 900px) {
+      .tabs { grid-template-columns: 300px 1fr; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--bg); }
+    }
+    .tab-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+    @media (min-width: 900px) {
+      .tab-list { border-right: 1px solid var(--line); }
+    }
+    @media (max-width: 899px) {
+      .tab-list { flex-direction: row; overflow-x: auto; border-bottom: 1px solid var(--line); border-radius: 8px; }
+    }
+    .tab-btn {
+      width: 100%;
+      text-align: left;
+      padding: 22px 24px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--line);
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+    }
+    .tab-btn .num {
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .tab-btn:hover { color: var(--ink); background: var(--bg-2); }
+    .tab-btn.active {
+      color: #ffffff;
+      background: var(--accent);
+    }
+    .tab-btn.active .num { color: rgba(255,255,255,0.7); }
+    .tab-panels { padding: clamp(32px, 4vw, 48px); min-height: 480px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fade 0.4s ease-out; }
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel h3 {
+      font-family: var(--display);
+      font-size: clamp(36px, 5vw, 52px);
+      line-height: 0.95;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+    .tab-panel > p {
+      color: var(--ink-soft);
+      font-size: 16px;
+      max-width: 60ch;
+      margin-bottom: 36px;
+    }
+    .tab-features {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 700px) { .tab-features { grid-template-columns: repeat(3, 1fr); } }
+    .feature {
+      border-top: 2px solid var(--accent);
+      padding-top: 20px;
+    }
+    .feature h4 {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .feature p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    /* ---------- PROCESS ---------- */
+    .process {
+      padding: clamp(80px, 10vw, 140px) 0;
+      background: var(--bg);
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      counter-reset: step;
+    }
+    @media (min-width: 900px) { .process-grid { grid-template-columns: repeat(4, 1fr); } }
+    .step {
+      padding: 36px 28px;
+      border-top: 1px solid var(--line);
+      position: relative;
+    }
+    @media (min-width: 900px) {
+      .step { border-top: none; border-left: 1px solid var(--line); }
+      .step:first-child { border-left: 3px solid var(--accent); }
+    }
+    .step::before {
+      counter-increment: step;
+      content: '0' counter(step);
+      font-family: var(--display);
+      font-size: 80px;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.3;
+      display: block;
+      margin-bottom: 16px;
+    }
+    .step h4 {
+      font-family: var(--display);
+      font-size: 28px;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+    .step p {
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* ---------- FLEET CALLOUT ---------- */
+    .fleet {
+      padding: clamp(80px, 10vw, 140px) 0;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .fleet-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+    }
+    @media (min-width: 900px) { .fleet-inner { grid-template-columns: 1fr 1fr; gap: 80px; } }
+    .fleet h2 {
+      font-family: var(--display);
+      font-size: clamp(48px, 7vw, 96px);
+      line-height: 0.9;
+      letter-spacing: 0.01em;
+    }
+    .fleet h2 .accent { color: var(--accent); }
+    .fleet-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--accent);
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+    .fleet-body p {
+      font-size: 16px;
+      color: var(--ink-soft);
+      margin-bottom: 20px;
+    }
+    .fleet-list {
+      list-style: none;
+      margin-top: 28px;
+    }
+    .fleet-list li {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--ink);
+    }
+    .fleet-list li:last-child { border-bottom: 1px solid var(--line); }
+    .fleet-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    /* ---------- TESTIMONIALS ---------- */
+    .testi { padding: clamp(80px, 10vw, 140px) 0; background: var(--bg); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 800px) { .testi-grid { grid-template-columns: repeat(3, 1fr); } }
+    .quote {
+      border: 1px solid var(--line);
+      padding: 36px 32px;
+      position: relative;
+      background: var(--bg);
+      border-radius: 8px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .quote:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(80, 210, 194, 0.1);
+    }
+    .quote p:first-of-type {
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 28px;
+      margin-top: 24px;
+      line-height: 1.5;
+    }
+    .quote .q {
+      font-family: var(--display);
+      font-size: 1.3em;
+      font-weight: bold;
+      color: var(--accent);
+    }
+    .quote-by {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      margin-top: auto;
+    }
+    .quote-by strong { color: var(--accent-dark); display: block; margin-bottom: 4px; }
+
+    /* ---------- CONTACT ---------- */
+    .contact {
+      padding: clamp(80px, 10vw, 140px) 0;
+      background: var(--bg-2);
+      border-top: 1px solid var(--line);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    @media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1.2fr; gap: 80px; } }
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .info-block { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .info-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .info-value {
+      font-family: var(--display);
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+    .info-value.small { font-family: var(--body); font-size: 16px; font-weight: 500; }
+    .info-sub { font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+
+    .form {
+      display: grid;
+      gap: 20px;
+      background: var(--bg);
+      padding: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      background: var(--bg-2);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--body);
+      font-size: 15px;
+      padding: 14px 16px;
+      border-radius: 6px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(80, 210, 194, 0.15);
+    }
+    .field textarea { resize: vertical; min-height: 110px; }
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .radio-pill {
+      flex: 1;
+      min-width: 140px;
+      position: relative;
+    }
+    .radio-pill input { position: absolute; opacity: 0; }
+    .radio-pill label {
+      display: block;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      text-align: center;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      color: var(--ink-soft);
+    }
+    .radio-pill input:checked + label {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .form .btn-primary { width: 100%; padding: 20px; text-align: center; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      padding: 60px 0 40px;
+      background: var(--dark);
+      color: #ffffff;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    @media (min-width: 800px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+    .foot-col h5 {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .foot-col a {
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .foot-col a:hover { color: var(--accent); }
+    .foot-col p { color: rgba(255,255,255,0.6); font-size: 14px; line-height: 1.7; }
+    .foot-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    footer .brand-text { color: #ffffff; }
+    footer .brand-text small { color: rgba(255,255,255,0.4); }
+
+    /* ---------- GALLERY ---------- */
+    .gallery {
+      padding: clamp(80px, 10vw, 140px) 0;
+      background: var(--bg-2);
+      border-top: 1px solid var(--line);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 48px;
+    }
+    .filter-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border: 1px solid var(--line);
+      border-radius: 50px;
+      background: var(--bg);
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .project-card:hover {
+      box-shadow: 0 8px 32px rgba(80, 210, 194, 0.12);
+      transform: translateY(-4px);
+    }
+    .project-card.hidden { display: none; }
+    .project-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .project-images.triple { grid-template-columns: 1fr 1fr 1fr; }
+    .project-images.single { grid-template-columns: 1fr; }
+    .project-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+    }
+    .project-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .project-card:hover .project-img-wrap img { transform: scale(1.03); }
+    .project-img-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    .label-before { background: rgba(0,0,0,0.7); color: #ffffff; }
+    .label-progress { background: rgba(80, 210, 194, 0.9); color: #ffffff; }
+    .label-after { background: var(--accent); color: #ffffff; }
+    .label-single { background: var(--accent); color: #ffffff; }
+    .project-info {
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .project-info h3 {
+      font-family: var(--display);
+      font-size: 28px;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .project-info p {
+      font-size: 14px;
+      color: var(--ink-soft);
+      max-width: 50ch;
+    }
+    .project-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 50px;
+      color: var(--accent-dark);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    @media (max-width: 600px) {
+      .project-images { grid-template-columns: 1fr; }
+      .project-images.triple { grid-template-columns: 1fr; }
+    }
+
+    /* ---------- REVEAL ON SCROLL ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .trust-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mono"><span>EA</span></span>
+        <span class="brand-text">
+          ED ARROYO
+          <small>AUTO BODY · EST. 1987</small>
+        </span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#contact" class="nav-ghost">Request an Estimate</a>
+        <a href="tel:4158631959" class="nav-cta"><span>Call · (415) 863-1959</span></a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">≡</button>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow reveal">SAN FRANCISCO AUTO BODY REPAIR</p>
+          <h1 class="reveal">
+            BODY WORK.<br/>
+            DONE <span class="accent">RIGHT.</span>
+          </h1>
+          <p class="hero-sub reveal">
+            Experienced collision repair for any make and model. We work with all major insurance carriers and get you back on the road fast.
+          </p>
+          <div class="hero-cta reveal">
+            <a href="#contact" class="btn btn-ghost"><span>Request an Estimate</span></a>
+            <a href="tel:4158631959" class="btn btn-primary"><span>Call (415) 863-1959</span></a>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal">
+          <p class="hero-card-label">Quick Quote</p>
+          <h3>Get an Estimate.</h3>
+          <p>Call or send us photos and we'll get back to you quickly.</p>
+          <ul>
+            <li>Insurance coordination</li>
+            <li>Possible $0 deductible</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUST STRIP ============ -->
+  <div class="trust" aria-label="Insurance partners">
+    <div class="trust-track">
+      <span>
+        Progressive <em class="dot">●</em>
+        GEICO <em class="dot">●</em>
+        State Farm <em class="dot">●</em>
+        Allstate <em class="dot">●</em>
+        Farmers <em class="dot">●</em>
+        AAA <em class="dot">●</em>
+        Liberty Mutual <em class="dot">●</em>
+        USAA <em class="dot">●</em>
+        Nationwide <em class="dot">●</em>
+        Travelers <em class="dot">●</em>
+        Mercury <em class="dot">●</em>
+        Esurance <em class="dot">●</em>
+      </span>
+      <span aria-hidden="true">
+        Progressive <em class="dot">●</em>
+        GEICO <em class="dot">●</em>
+        State Farm <em class="dot">●</em>
+        Allstate <em class="dot">●</em>
+        Farmers <em class="dot">●</em>
+        AAA <em class="dot">●</em>
+        Liberty Mutual <em class="dot">●</em>
+        USAA <em class="dot">●</em>
+        Nationwide <em class="dot">●</em>
+        Travelers <em class="dot">●</em>
+        Mercury <em class="dot">●</em>
+        Esurance <em class="dot">●</em>
+      </span>
+    </div>
+  </div>
+
+  <!-- ============ WHY US ============ -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="section-num">01 / Why Ed Arroyo</p>
+          <h2 class="section-title">REAL CRAFT.<br/><span class="outline">REAL RESULTS.</span></h2>
+        </div>
+        <p class="section-lede reveal">
+          We've been doing this work for years and the quality shows. Every job gets our full attention — from the estimate to the keys back in your hand.
+        </p>
+      </div>
+
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v6c0 5 4 9 9 9s9-4 9-9V7l-9-5z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <p class="num">▸ 01</p>
+          <h3>Quality Work</h3>
+          <p>We don't cut corners. Every repair is done right and we stay accountable to the work we put out.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <p class="num">▸ 02</p>
+          <h3>Insurance Experts</h3>
+          <p>We work with all major carriers — handling estimates, supplements, and onsite inspections. We know how to navigate the process to keep your costs down.</p>
+        </article>
+
+        <article class="why-card reveal">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+          </div>
+          <p class="num">▸ 03</p>
+          <h3>Transparent Process</h3>
+          <p>We communicate clearly and document the repair. You'll know what was done and why before you pick up.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="stats">
+    <div class="wrap">
+      <div class="stats-grid">
+        <div class="stat reveal">
+          <p class="stat-num">29 YRS</p>
+          <p class="stat-label">In Business</p>
+        </div>
+        <div class="stat reveal">
+          <p class="stat-num">All Major</p>
+          <p class="stat-label">Insurers Accepted</p>
+        </div>
+        <div class="stat reveal">
+          <p class="stat-num">PG&amp;E · GSA · LUTZ</p>
+          <p class="stat-label">Fleet Partners</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="section-num">02 / Capabilities</p>
+          <h2 class="section-title">FROM DENTS<br/>TO <span class="accent">TOTAL REBUILDS.</span></h2>
+        </div>
+        <p class="section-lede reveal">
+          Whatever the damage — fender bender, full collision, or fleet maintenance — we have the equipment, the people, and the experience to bring it back to spec.
+        </p>
+      </div>
+
+      <div class="tabs reveal">
+        <ul class="tab-list" role="tablist">
+          <li><button class="tab-btn active" data-tab="0"><span class="num">01</span> Collision Repair</button></li>
+          <li><button class="tab-btn" data-tab="1"><span class="num">02</span> Body & Paint</button></li>
+          <li><button class="tab-btn" data-tab="2"><span class="num">03</span> Fleet & Government</button></li>
+          <li><button class="tab-btn" data-tab="3"><span class="num">04</span> Cosmetic Repair</button></li>
+        </ul>
+
+        <div class="tab-panels">
+          <article class="tab-panel active" data-panel="0">
+            <h3>EXPERT COLLISION REPAIR.</h3>
+            <p>Bad moments turn into seamless repair experiences. We handle insurance paperwork, tow coordination, parts sourcing, and structural repair — all under one roof.</p>
+            <div class="tab-features">
+              <div class="feature">
+                <h4>Insurance Coverage</h4>
+                <p>We work with every major carrier. Estimate submission, supplement filing, and on-site adjuster inspection — handled.</p>
+              </div>
+              <div class="feature">
+                <h4>OEM & Genuine Parts</h4>
+                <p>When repair isn't safe, we replace with manufacturer parts sourced direct. No knockoffs, no compromises on safety.</p>
+              </div>
+              <div class="feature">
+                <h4>Structural Integrity</h4>
+                <p>From frame straightening to crash structure rebuilds, we restore your vehicle to its original specifications.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="tab-panel" data-panel="1">
+            <h3>BODY & PAINT WORK.</h3>
+            <p>Our paint booth and color-matching process give you a finish that disappears against the original — no panel-to-panel mismatch, no orange peel, no overspray.</p>
+            <div class="tab-features">
+              <div class="feature">
+                <h4>Factory Color Match</h4>
+                <p>VIN-based color matching ensures the new paint is identical to what came off the line.</p>
+              </div>
+              <div class="feature">
+                <h4>Panel Replacement</h4>
+                <p>Bumpers, fenders, hoods, doors — replaced and finished to factory standards.</p>
+              </div>
+              <div class="feature">
+                <h4>Full Refinish</h4>
+                <p>Complete repaints, color changes, and clear-coat restoration for vehicles ready for a fresh start.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="tab-panel" data-panel="2">
+            <h3>FLEET. GOVERNMENT. UTILITY.</h3>
+            <p>We repair fleet, government, and utility vehicles. We've worked with PG&E, GSA, Lutz Plumbing, and others — we know the drill and we keep things moving.</p>
+            <div class="tab-features">
+              <div class="feature">
+                <h4>We Know the Process</h4>
+                <p>We handle fleet work without a lot of back-and-forth. Drop off, get it fixed, pick it up.</p>
+              </div>
+              <div class="feature">
+                <h4>Fast Turnaround</h4>
+                <p>We move fleet vehicles quickly so they're not sitting in the shop longer than they need to be.</p>
+              </div>
+              <div class="feature">
+                <h4>Flexible Billing</h4>
+                <p>We can work with your department's billing setup.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="tab-panel" data-panel="3">
+            <h3>LOOK BETTER FOR LESS.</h3>
+            <p>Dings, dents, and scratches are more affordable to fix than most people expect. Call for a quick quote.</p>
+            <div class="tab-features">
+              <div class="feature">
+                <h4>Bundle Discounts</h4>
+                <p>Consolidate multiple small repairs into one visit for volume-based pricing.</p>
+              </div>
+              <div class="feature">
+                <h4>Quick Quote</h4>
+                <p>Call and we'll give you a written estimate fast.</p>
+              </div>
+              <div class="feature">
+                <h4>Clean Finish</h4>
+                <p>We remove the damage — not just cover it.</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="section-num">03 / The Proof</p>
+          <h2 class="section-title">BEFORE. AFTER.<br/><span class="accent">EVERY TIME.</span></h2>
+        </div>
+        <p class="section-lede reveal">
+          Real cars, real damage, real results. Filter by the kind of work you need.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <button class="filter-chip active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="collision">Collision</button>
+        <button class="filter-chip" data-filter="paint">Paint</button>
+        <button class="filter-chip" data-filter="fleet">Fleet</button>
+      </div>
+
+      <div class="gallery-grid">
+
+        <!-- Project 1: Ford F-150 -->
+        <article class="project-card reveal" data-category="collision">
+          <div class="project-images triple">
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/Ford_150_before.png" alt="Ford F-150 before — front-end collision damage" loading="lazy" />
+              <span class="project-img-label label-before">Before</span>
+            </div>
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/Ford_150_work.png" alt="Ford F-150 in progress — paint booth" loading="lazy" />
+              <span class="project-img-label label-progress">In Progress</span>
+            </div>
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/Ford_150_after.png" alt="Ford F-150 after — fully restored" loading="lazy" />
+              <span class="project-img-label label-after">After</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>FORD F-150</h3>
+              <p>Front-end collision repair — full panel and paint restoration</p>
+            </div>
+            <span class="project-tag">Collision</span>
+          </div>
+        </article>
+
+        <!-- Project 2: Lexus GX -->
+        <article class="project-card reveal" data-category="collision">
+          <div class="project-images">
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/Lexus_before.png" alt="Lexus GX before — side impact damage" loading="lazy" />
+              <span class="project-img-label label-before">Before</span>
+            </div>
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/Lexus_after.png" alt="Lexus GX after — panels replaced" loading="lazy" />
+              <span class="project-img-label label-after">After</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>LEXUS GX</h3>
+              <p>Side impact repair — door and rocker panel replacement</p>
+            </div>
+            <span class="project-tag">Collision</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Tesla Model 3 -->
+        <article class="project-card reveal" data-category="collision">
+          <div class="project-images">
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/Tesla_before.png" alt="Tesla Model 3 before — rear quarter panel damage" loading="lazy" />
+              <span class="project-img-label label-before">Before</span>
+            </div>
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/Tesla_after.png" alt="Tesla Model 3 after — completed repair" loading="lazy" />
+              <span class="project-img-label label-after">After</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>TESLA MODEL 3</h3>
+              <p>Rear quarter panel and bumper collision repair</p>
+            </div>
+            <span class="project-tag">Collision</span>
+          </div>
+        </article>
+
+        <!-- Project 4: Nissan Versa -->
+        <article class="project-card reveal" data-category="collision">
+          <div class="project-images">
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/Versa_before.png" alt="Nissan Versa before — rear-end damage" loading="lazy" />
+              <span class="project-img-label label-before">Before</span>
+            </div>
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/Versa_after.png" alt="Nissan Versa after — fully restored" loading="lazy" />
+              <span class="project-img-label label-after">After</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>NISSAN VERSA</h3>
+              <p>Rear-end collision repair</p>
+            </div>
+            <span class="project-tag">Collision</span>
+          </div>
+        </article>
+
+        <!-- Project 5: Honda Fit -->
+        <article class="project-card reveal" data-category="collision">
+          <div class="project-images">
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/Honda_fit_before.png" alt="Honda Fit before — major side damage" loading="lazy" />
+              <span class="project-img-label label-before">Before</span>
+            </div>
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/Honda_fit.png" alt="Honda Fit after — rebuilt and ready" loading="lazy" />
+              <span class="project-img-label label-after">After</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>HONDA FIT</h3>
+              <p>Full side rebuild — panels and paint</p>
+            </div>
+            <span class="project-tag">Collision</span>
+          </div>
+        </article>
+
+        <!-- Project 6: Nissan Skyline GTR -->
+        <article class="project-card reveal" data-category="paint">
+          <div class="project-images triple">
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/GTR_before.png" alt="Nissan Skyline GTR before — pre-detail" loading="lazy" />
+              <span class="project-img-label label-before">Before</span>
+            </div>
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/GTR_polishing.png" alt="Nissan Skyline GTR — polishing in progress" loading="lazy" />
+              <span class="project-img-label label-progress">Polishing</span>
+            </div>
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/GTR_after.png" alt="Nissan Skyline GTR after — ceramic coated" loading="lazy" />
+              <span class="project-img-label label-after">After</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>NISSAN SKYLINE GTR</h3>
+              <p>Full polish and ceramic coating</p>
+            </div>
+            <span class="project-tag">Paint</span>
+          </div>
+        </article>
+
+        <!-- Project 7: Ford Transit Connect -->
+        <article class="project-card reveal" data-category="fleet">
+          <div class="project-images single">
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/van.png" alt="Ford Transit Connect — fleet vehicle repair completed" loading="lazy" />
+              <span class="project-img-label label-single">Completed</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>FORD TRANSIT CONNECT</h3>
+              <p>Fleet vehicle body repair</p>
+            </div>
+            <span class="project-tag">Fleet</span>
+          </div>
+        </article>
+
+        <!-- Project 8: GSA Police Vehicle -->
+        <article class="project-card reveal" data-category="fleet">
+          <div class="project-images">
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/gsa_before.png" alt="GSA police vehicle before — collision damage" loading="lazy" />
+              <span class="project-img-label label-before">Before</span>
+            </div>
+            <div class="project-img-wrap">
+              <img src="https://assets.codepen.io/1075762/gsa_after.png" alt="GSA police vehicle after — fully restored" loading="lazy" />
+              <span class="project-img-label label-after">After</span>
+            </div>
+          </div>
+          <div class="project-info">
+            <div>
+              <h3>GSA POLICE VEHICLE</h3>
+              <p>Fleet collision repair — panel and paint restoration</p>
+            </div>
+            <span class="project-tag">Fleet</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="section-num">04 / How It Works</p>
+          <h2 class="section-title">FOUR STEPS.<br/><span class="accent">NO SURPRISES.</span></h2>
+        </div>
+        <p class="section-lede reveal">
+          Here's exactly what happens from the moment you call.
+        </p>
+      </div>
+
+      <div class="process-grid">
+        <div class="step reveal">
+          <h4>Inspect</h4>
+          <p>Call or schedule a drop-off. We assess visible and hidden damage and give you a real number.</p>
+        </div>
+        <div class="step reveal">
+          <h4>Estimate</h4>
+          <p>We coordinate directly with your insurance carrier. We know how to minimize and sometimes eliminate your out-of-pocket cost.</p>
+        </div>
+        <div class="step reveal">
+          <h4>Repair</h4>
+          <p>We document the work and keep you informed throughout.</p>
+        </div>
+        <div class="step reveal">
+          <h4>Deliver</h4>
+          <p>You pick up a vehicle that looks right, on time, on budget.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FLEET CALLOUT ============ -->
+  <section class="fleet" id="fleet">
+    <div class="wrap">
+      <div class="fleet-inner">
+        <div class="reveal">
+          <p class="fleet-tag">For Fleet & Department Managers</p>
+          <h2>WE'VE DONE THIS <span class="accent">BEFORE.</span></h2>
+        </div>
+        <div class="fleet-body reveal">
+          <p>
+            We've worked with PG&E, GSA, Lutz Plumbing, and others for years. Drop off the vehicle, tell us what you need, and we'll handle it. No runaround.
+          </p>
+          <ul class="fleet-list">
+            <li>Fast turnaround on fleet vehicles</li>
+            <li>Flexible billing to fit your department</li>
+            <li>Straightforward communication — no chasing us down</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stripe" aria-hidden="true"></div>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="testi" id="testimonials">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="section-num">05 / What Customers Say</p>
+          <h2 class="section-title">EARNED, <span class="outline">NOT BOUGHT.</span></h2>
+        </div>
+        <p class="section-lede reveal">
+          Every word here came from a customer who picked up keys to a vehicle they were happy to drive again.
+        </p>
+      </div>
+
+      <div class="testi-grid">
+        <article class="quote reveal">
+          <p><span class="q">&ldquo;</span>Great experience here. James was friendly, knowledgeable, and efficient. We handled everything by text — I sent pics, he sent quotes and progress updates. I'll be back for future body work.<span class="q">&rdquo;</span></p>
+          <p class="quote-by"><strong>J.W.</strong>Yelp Review</p>
+        </article>
+
+        <article class="quote reveal">
+          <p><span class="q">&ldquo;</span>A truck hit our car in an awkward turn, and James Lok handled the entire claim and repair brilliantly. He contacted the insurance directly when their estimate didn't account for the proper tax and labor rates for the city, and managed all communication with the adjuster while I was on vacation.<span class="q">&rdquo;</span></p>
+          <p class="quote-by"><strong>Kelly G.</strong>Yelp Review</p>
+        </article>
+
+        <article class="quote reveal">
+          <p><span class="q">&ldquo;</span>I've had several repairs done here and it's always worked out well. James runs the shop and works to save the customer time and money.<span class="q">&rdquo;</span></p>
+          <p class="quote-by"><strong>Tim Allen</strong>Google Review</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="section-num">06 / Get Started</p>
+          <h2 class="section-title">SEND IT<br/><span class="accent">OVER.</span></h2>
+        </div>
+        <p class="section-lede reveal">
+          Call, drop in, or send the form. We'll get back to you the same day — usually within the hour during shop hours.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <aside class="contact-info reveal">
+          <div class="info-block">
+            <p class="info-label">Shop Address</p>
+            <p class="info-value">2190 Folsom St<br/>San Francisco, CA 94110</p>
+          </div>
+          <div class="info-block">
+            <p class="info-label">Phone</p>
+            <p class="info-value"><a href="tel:4158631959">(415) 863-1959</a></p>
+          </div>
+          <div class="info-block" style="border-bottom:none;">
+            <p class="info-label">Hours</p>
+            <p class="info-value small">Mon – Fri · 9:00 AM – 5:00 PM</p>
+            <p class="info-value small">Sat · Sun · Closed</p>
+          </div>
+        </aside>
+
+        <form class="form reveal" onsubmit="event.preventDefault(); alert('Form submitted (placeholder). Wire this to your email or CRM.');">
+          <div class="field">
+            <label>Request Type</label>
+            <div class="radio-group">
+              <div class="radio-pill">
+                <input type="radio" id="r1" name="rtype" value="callme" checked>
+                <label for="r1">Please Call Me</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" id="r2" name="rtype" value="quote">
+                <label for="r2">Quick Quote</label>
+              </div>
+              <div class="radio-pill">
+                <input type="radio" id="r3" name="rtype" value="appt">
+                <label for="r3">Book Appointment</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="fname">First Name</label>
+              <input id="fname" name="fname" type="text" required />
+            </div>
+            <div class="field">
+              <label for="lname">Last Name</label>
+              <input id="lname" name="lname" type="text" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" required />
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="vehicle">Vehicle Make & Model</label>
+            <input id="vehicle" name="vehicle" type="text" placeholder="e.g. 2018 Honda Civic" />
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="claim">Insurance Claim?</label>
+              <select id="claim" name="claim">
+                <option>No</option>
+                <option>Yes</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="carrier">Insurance Carrier</label>
+              <select id="carrier" name="carrier">
+                <option value="">— Select —</option>
+                <option>AAA</option><option>Allstate</option><option>Amica</option>
+                <option>Esurance</option><option>Farmers</option><option>GEICO</option>
+                <option>Hartford</option><option>Liberty Mutual</option><option>Mercury</option>
+                <option>MetLife</option><option>Nationwide</option><option>Progressive</option>
+                <option>Safeco</option><option>State Farm</option><option>Travelers</option>
+                <option>USAA</option><option>Wawanesa</option><option>Other / Self-pay</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="message">How Can We Help?</label>
+            <textarea id="message" name="message" placeholder="Briefly describe the damage, when it happened, and anything else we should know."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary"><span>Send Request</span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="foot-col">
+          <a href="#top" class="brand" style="margin-bottom:16px">
+            <span class="brand-mono"><span>EA</span></span>
+            <span class="brand-text">ED ARROYO<small>AUTO BODY · EST. 1987</small></span>
+          </a>
+          <p>Family-run auto body shop serving San Francisco drivers, fleets, and government departments. Honest estimates. Quality work.</p>
+        </div>
+
+        <div class="foot-col">
+          <h5>Visit</h5>
+          <p>
+            2190 Folsom St<br/>
+            San Francisco, CA 94110
+          </p>
+        </div>
+
+        <div class="foot-col">
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:4158631959">(415) 863-1959</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h5>Navigate</h5>
+          <ul>
+            <li><a href="#why">Why Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#fleet">Fleet & Gov</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <span>&copy; 1987 Ed Arroyo Auto Body. All Rights Reserved.</span>
+        <span>Lic. # [LICENSE NO.] · Bonded & Insured</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Tabs */
+    const tabs = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      panels.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      document.querySelector(`.tab-panel[data-panel="${t.dataset.tab}"]`).classList.add('active');
+    }));
+
+    /* Mobile nav */
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle?.addEventListener('click', () => links.classList.toggle('open'));
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+    /* Gallery filter */
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.project-card');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const filter = chip.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.category === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }));
+
+    /* Scroll reveal */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
